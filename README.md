@@ -41,3 +41,86 @@ Planned Development
 Future work includes a front-desk interface, a persistent database, fuller appointment management, field validation, and additional automated tests.
 Privacy Note
 All patient details used in this prototype are fictional. Do not enter real patient information. This is a class project, not a production clinical system.
+## Database (database.py)
+
+For the database part of this project, we used Python and SQLite
+to store patient, provider, and appointment information. The
+information is saved in a file called carequeue.db so that it
+is not lost when the program closes.
+
+### Database Tables
+
+The database has three tables:
+
+- patients: Stores the patient's ID, name, and date of birth.
+- providers: Stores the provider's ID and name.
+- appointments: Stores appointment information, including
+  the patient, provider, date, time, and status.
+
+### Database Functions
+
+- initialize_database(): Creates the tables and database rules.
+- register_patient(name, dob): Adds a new patient.
+- register_provider(name): Adds a new provider.
+- book_appointment(patient_id, provider_id, appointment_time):
+  Schedules an appointment and returns its ID. Returns None
+  if a database rule is violated.
+- get_appointments(): Displays all appointment records.
+- get_appointments_by_date(date): Finds appointments by date.
+- get_appointments_by_provider(provider_id): Finds appointments
+  for a specific provider.
+- get_appointments_by_status(status): Finds appointments
+  based on their status.
+- check_in_appointment(appointment_id): Checks in a patient
+  for their scheduled appointment.
+- cancel_appointment(appointment_id): Cancels a scheduled
+  appointment.
+
+### Database Rules
+
+- A provider cannot have two appointments at the same time.
+- A patient cannot check in twice for the same appointment.
+- A canceled appointment cannot be checked in.
+- A canceled time slot can be booked again.
+- Appointments must be connected to an existing patient
+  and provider.
+- Appointment statuses can only be scheduled, checked_in,
+  or canceled.
+
+### Date and Time Formats
+
+- Date of birth: YYYY-MM-DD
+- Appointment time: YYYY-MM-DD HH:MM
+- Date filter: YYYY-MM-DD
+
+### Running the Database
+
+To create the database, run:
+
+    python database.py
+
+### Testing
+
+We created nine automated tests in test_database.py to make
+sure the database functions work correctly.
+
+To run the database tests:
+
+    python -m unittest -v test_database.py
+
+To run all project tests:
+
+    python -m unittest -v
+
+The tests use a temporary database so they do not change
+any information stored in carequeue.db.
+
+All nine database tests and the three original prototype
+tests passed, for a total of 12 successful tests.
+
+### Next Steps
+
+The database is currently separate from the original prototype.
+The next step is to connect the database functions to the
+backend so they can be used by the rest of the application.
+
