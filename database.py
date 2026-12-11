@@ -258,6 +258,24 @@ def cancel_appointment(appointment_id):
 
     return updated > 0
 
+def get_patients():
+    conn = get_connection()
+    patients = conn.execute(
+        "SELECT patient_id, name, dob FROM patients ORDER BY name"
+    ).fetchall()
+    conn.close()
+    return patients
+
+
+def get_providers():
+    conn = get_connection()
+    providers = conn.execute(
+        "SELECT provider_id, name FROM providers ORDER BY name"
+    ).fetchall()
+    conn.close()
+    return providers
+
+
 def initialize_database():
     create_patients_table()
     create_providers_table()

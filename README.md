@@ -3,7 +3,7 @@ CISC 371 | Phase 1: Coding Environment Proof
 Project Overview
 CareQueue is a classroom prototype for a small outpatient clinic. This initial Python program demonstrates registering a fictional patient, booking a provider appointment, preventing conflicting bookings, and checking a patient in.
 
-This is a command-line proof of concept, not a completed web application.
+The project now includes a simple Flask web page for the front desk (see "Web App" at the bottom). It is a classroom prototype, not a production application.
 Requirements
 - Python 3
 - SQLite (included through Python's built-in sqlite3 module)
@@ -123,4 +123,45 @@ tests passed, for a total of 12 successful tests.
 The database is currently separate from the original prototype.
 The next step is to connect the database functions to the
 backend so they can be used by the rest of the application.
+
+## Web App (app.py)
+
+A simple one-page front-desk interface built with Flask. It uses the
+functions in database.py and saves data to carequeue.db.
+
+### How to run
+
+    pip install -r requirements.txt
+    python app.py
+
+Then open http://127.0.0.1:5000 in a browser.
+
+### What the page does
+
+- Register a patient (name and date of birth)
+- Book an appointment (patient, provider, date and time)
+- View the schedule for a chosen date, filtered by provider or status
+- Check in or cancel a scheduled appointment
+
+Three demo providers (Dr. Lee, Dr. Patel, Dr. Garcia) are added the
+first time the app runs.
+
+### Validation
+
+- Missing fields and badly formatted dates or times show an error
+  message on the page instead of crashing.
+- Booking a provider who is already booked at that time shows an error.
+- Only scheduled appointments can be checked in or canceled.
+
+### Tests
+
+test_app.py has eight tests for the web pages. To run every test:
+
+    python -m unittest -v
+
+All 20 tests pass (3 prototype, 9 database, 8 web app).
+
+### Not included
+
+Staff login (FR-09) was optional and is not part of this prototype.
 
