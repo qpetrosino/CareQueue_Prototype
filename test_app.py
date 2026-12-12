@@ -78,6 +78,10 @@ class TestApp(unittest.TestCase):
         page = self.client.post("/appointments/2/cancel", follow_redirects=True)
         self.assertIn(b"Appointment canceled.", page.data)
 
+    def test_help_page(self):
+        page = self.client.get("/help")
+        self.assertIn(b"How to book an appointment", page.data)
+
     def test_empty_day(self):
         page = self.client.get("/?date=2026-01-01")
         self.assertIn(b"No appointments for this day.", page.data)

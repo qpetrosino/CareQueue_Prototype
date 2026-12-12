@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CareQueue Help</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 10px; }
+    .box { border: 1px solid #ccc; padding: 10px; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <h1>CareQueue Help</h1>
+  <p><a href="{{ url_for('index') }}">Back to the front desk</a></p>
+
+  <div class="box">
+    <h3>How to register a patient</h3>
+    <ol>
+      <li>Type the patient's name.</li>
+      <li>Pick their date of birth.</li>
+      <li>Click <b>Register</b>. A green message confirms it.</li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <h3>How to book an appointment</h3>
+    <ol>
+      <li>Choose the patient and the provider from the lists.</li>
+      <li>Pick the date and time.</li>
+      <li>Click <b>Book</b>. The schedule jumps to that day.</li>
+    </ol>
+    <p>If the provider is already booked at that time, a red message says so. Pick another time.</p>
+  </div>
+
+  <div class="box">
+    <h3>How to view the schedule</h3>
+    <p>Pick a date, and optionally a provider or status, then click <b>Show</b>.
+       Appointments appear in time order.</p>
+  </div>
+
+  <div class="box">
+    <h3>How to check in or cancel</h3>
+    <p>Find the appointment in the schedule and click <b>Check in</b> when the patient arrives,
+       or <b>Cancel</b> if they will not come. These buttons only appear on scheduled appointments.
+       A canceled time slot can be booked again.</p>
+  </div>
+
+  <div class="box">
+    <h3>Error messages</h3>
+    <ul>
+      <li><b>"... are required"</b>: fill in every field in that form.</li>
+      <li><b>"must be YYYY-MM-DD"</b>: use the date picker or type the date as 2026-12-14.</li>
+      <li><b>"already booked at that time"</b>: choose another time or provider.</li>
+      <li><b>"Only scheduled appointments ..."</b>: that appointment was already checked in or canceled.</li>
+    </ul>
+  </div>
+
+  <p><i>Use fictional patient data only. This is a classroom prototype.</i></p>
+</body>
+</html>

@@ -1,8 +1,12 @@
+import os
 import sqlite3
+
+# Keep the database file next to this code, whatever folder the app starts from.
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "carequeue.db")
 
 
 def get_connection():
-    conn = sqlite3.connect("carequeue.db")
+    conn = sqlite3.connect(DB_PATH)
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 

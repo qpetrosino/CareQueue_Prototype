@@ -72,6 +72,11 @@ def index():
     )
 
 
+@app.route("/help")
+def help_page():
+    return render_template("help.html")
+
+
 @app.route("/patients", methods=["POST"])
 def add_patient():
     name = request.form.get("name", "").strip()
@@ -128,4 +133,4 @@ def cancel(appt_id):
 
 if __name__ == "__main__":
     setup()
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000)  # 0.0.0.0 lets other computers on the network connect

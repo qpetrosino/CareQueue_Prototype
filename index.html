@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CareQueue Front Desk</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 10px; }
+    h1 { margin-bottom: 0; }
+    .note { color: #666; margin-top: 4px; }
+    .box { border: 1px solid #ccc; padding: 10px; margin: 12px 0; }
+    .ok { background: #e3f4e3; padding: 8px; margin: 6px 0; }
+    .error { background: #fbe3e3; padding: 8px; margin: 6px 0; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
+    form.inline { display: inline; }
+  </style>
+</head>
+<body>
+  <h1>CareQueue Front Desk</h1>
+  <p class="note">Classroom prototype. Fictional patient data only. <a href="{{ url_for('help_page') }}">Help</a></p>
+
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+    <div class="{{ category }}">{{ message }}</div>
+  {% endfor %}
+
+  <div class="box">
+    <h3>Register patient</h3>
+    <form method="post" action="{{ url_for('add_patient') }}">
+      <label>Name <input name="name"></label>
+      <label>Date of birth <input name="dob" type="date"></label>
+      <button>Register</button>
+    </form>
+  </div>
+
+  <div class="box">
+    <h3>Book appointment</h3>
+    <form method="post" action="{{ url_for('add_appointment') }}">
+      <label>Patient
+        <select name="patient_id">
+          <option value="">--</option>
+          {% for p in patients %}<option value="{{ p[0] }}">{{ p[1] }} ({{ p[2] }})</option>{% endfor %}
+        </select>
+      </label>
+      <label>Provider
+        <select name="provider_id">
+          <option value="">--</option>
+          {% for p in providers %}<option value="{{ p[0] }}">{{ p[1] }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Time <input name="time" type="datetime-local"></label>
+      <button>Book</button>
+    </form>
+  </div>
+
+  <div class="box">
+    <h3>Schedule</h3>
+    <form method="get" action="{{ url_for('index') }}">
+      <label>Date <input name="date" type="date" value="{{ day }}"></label>
+      <label>Provider
+        <select name="provider">
+          <option value="">All</option>
+          {% for p in providers %}<option {% if p[1] == provider %}selected{% endif %}>{{ p[1] }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Status
+        <select name="status">
+          <option value="">All</option>
+          {% for s in ['scheduled', 'checked_in', 'canceled'] %}
+            <option {% if s == status %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button>Show</button>
+    </form>
+
+    {% if appointments %}
+    <table>
+      <tr><th>Time</th><th>Patient</th><th>Provider</th><th>Status</th><th>Actions</th></tr>
+      {% for a in appointments %}
+      <tr>
+        <td>{{ a[3][11:] }}</td>
+        <td>{{ a[1] }}</td>
+        <td>{{ a[2] }}</td>
+        <td>{{ a[4] }}</td>
+        <td>
+          {% if a[4] == 'scheduled' %}
+          <form class="inline" method="post" action="{{ url_for('check_in', appt_id=a[0]) }}"><button>Check in</button></form>
+          <form class="inline" method="post" action="{{ url_for('cancel', appt_id=a[0]) }}"><button>Cancel</button></form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+      <p>No appointments for this day.</p>
+    {% endif %}
+  </div>
+</body>
+</html>
