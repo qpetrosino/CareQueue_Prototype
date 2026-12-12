@@ -1,31 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <title>CareQueue Front Desk</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 10px; }
-    h1 { margin-bottom: 0; }
-    .note { color: #666; margin-top: 4px; }
-    .box { border: 1px solid #ccc; padding: 10px; margin: 12px 0; }
-    .ok { background: #e3f4e3; padding: 8px; margin: 6px 0; }
-    .error { background: #fbe3e3; padding: 8px; margin: 6px 0; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
-    form.inline { display: inline; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <h1>CareQueue Front Desk</h1>
-  <p class="note">Classroom prototype. Fictional patient data only.</p>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>CareQueue Front Desk</h1>
+        <p class="note">Classroom prototype. Fictional patient data only.</p>
+      </div>
+      <a href="{{ url_for('help_page') }}">Help</a>
+    </div>
+  </header>
 
+  <main>
   {% for category, message in get_flashed_messages(with_categories=true) %}
     <div class="{{ category }}">{{ message }}</div>
   {% endfor %}
 
   <div class="box">
-    <h3>Register patient</h3>
-    <form method="post" action="{{ url_for('add_patient') }}">
+    <h2>Register patient</h2>
+    <form class="fields" method="post" action="{{ url_for('add_patient') }}">
       <label>Name <input name="name"></label>
       <label>Date of birth <input name="dob" type="date"></label>
       <button>Register</button>
@@ -33,8 +32,8 @@
   </div>
 
   <div class="box">
-    <h3>Book appointment</h3>
-    <form method="post" action="{{ url_for('add_appointment') }}">
+    <h2>Book appointment</h2>
+    <form class="fields" method="post" action="{{ url_for('add_appointment') }}">
       <label>Patient
         <select name="patient_id">
           <option value="">--</option>
@@ -53,8 +52,8 @@
   </div>
 
   <div class="box">
-    <h3>Schedule</h3>
-    <form method="get" action="{{ url_for('index') }}">
+    <h2>Schedule</h2>
+    <form class="fields" method="get" action="{{ url_for('index') }}">
       <label>Date <input name="date" type="date" value="{{ day }}"></label>
       <label>Provider
         <select name="provider">
@@ -66,7 +65,7 @@
         <select name="status">
           <option value="">All</option>
           {% for s in ['scheduled', 'checked_in', 'canceled'] %}
-            <option {% if s == status %}selected{% endif %}>{{ s }}</option>
+            <option value="{{ s }}" {% if s == status %}selected{% endif %}>{{ s.replace('_', ' ')|capitalize }}</option>
           {% endfor %}
         </select>
       </label>
@@ -74,6 +73,7 @@
     </form>
 
     {% if appointments %}
+    <div class="table-wrap">
     <table>
       <tr><th>Time</th><th>Patient</th><th>Provider</th><th>Status</th><th>Actions</th></tr>
       {% for a in appointments %}
@@ -81,19 +81,21 @@
         <td>{{ a[3][11:] }}</td>
         <td>{{ a[1] }}</td>
         <td>{{ a[2] }}</td>
-        <td>{{ a[4] }}</td>
+        <td><span class="status {{ a[4] }}">{{ a[4].replace('_', ' ')|capitalize }}</span></td>
         <td>
           {% if a[4] == 'scheduled' %}
           <form class="inline" method="post" action="{{ url_for('check_in', appt_id=a[0]) }}"><button>Check in</button></form>
-          <form class="inline" method="post" action="{{ url_for('cancel', appt_id=a[0]) }}"><button>Cancel</button></form>
+          <form class="inline" method="post" action="{{ url_for('cancel', appt_id=a[0]) }}"><button class="secondary">Cancel</button></form>
           {% endif %}
         </td>
       </tr>
       {% endfor %}
     </table>
+    </div>
     {% else %}
-      <p>No appointments for this day.</p>
+      <p class="empty">No appointments for this day.</p>
     {% endif %}
   </div>
+  </main>
 </body>
 </html>

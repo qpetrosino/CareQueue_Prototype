@@ -1,19 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <title>CareQueue Help</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 10px; }
-    .box { border: 1px solid #ccc; padding: 10px; margin: 12px 0; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <h1>CareQueue Help</h1>
-  <p><a href="{{ url_for('index') }}">Back to the front desk</a></p>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>CareQueue Help</h1>
+        <p class="note">Classroom prototype. Fictional patient data only.</p>
+      </div>
+      <a href="{{ url_for('index') }}">Back to the front desk</a>
+    </div>
+  </header>
 
+  <main>
   <div class="box">
-    <h3>How to register a patient</h3>
+    <h2>How to register a patient</h2>
     <ol>
       <li>Type the patient's name.</li>
       <li>Pick their date of birth.</li>
@@ -22,7 +28,7 @@
   </div>
 
   <div class="box">
-    <h3>How to book an appointment</h3>
+    <h2>How to book an appointment</h2>
     <ol>
       <li>Choose the patient and the provider from the lists.</li>
       <li>Pick the date and time.</li>
@@ -32,20 +38,20 @@
   </div>
 
   <div class="box">
-    <h3>How to view the schedule</h3>
+    <h2>How to view the schedule</h2>
     <p>Pick a date, and optionally a provider or status, then click <b>Show</b>.
        Appointments appear in time order.</p>
   </div>
 
   <div class="box">
-    <h3>How to check in or cancel</h3>
+    <h2>How to check in or cancel</h2>
     <p>Find the appointment in the schedule and click <b>Check in</b> when the patient arrives,
        or <b>Cancel</b> if they will not come. These buttons only appear on scheduled appointments.
        A canceled time slot can be booked again.</p>
   </div>
 
   <div class="box">
-    <h3>Error messages</h3>
+    <h2>Error messages</h2>
     <ul>
       <li><b>"... are required"</b>: fill in every field in that form.</li>
       <li><b>"must be YYYY-MM-DD"</b>: use the date picker or type the date as 2026-12-14.</li>
@@ -54,6 +60,6 @@
     </ul>
   </div>
 
-  <p><i>Use fictional patient data only. This is a classroom prototype.</i></p>
+  </main>
 </body>
 </html>
